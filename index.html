@@ -476,9 +476,9 @@
       .coffee-card { box-shadow: none !important; break-inside: avoid; }
     }
   </style>
-  <link rel="manifest" href="./manifest.json?v=26" />
+  <link rel="manifest" href="./manifest.json?v=27" />
   <meta name="theme-color" content="#120D0A" />
-  <link rel="apple-touch-icon" href="./icon-192.png?v=26" />
+  <link rel="apple-touch-icon" href="./icon-192.png?v=27" />
 </head>
 <body class="min-h-screen flex flex-col">
   <!-- Splash Screen Intro -->
@@ -555,6 +555,10 @@
 
       <!-- Actions -->
       <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+        <div class="hidden sm:inline-flex items-center rounded-lg p-0.5 theme-subtle border theme-border" role="group" aria-label="Mode Tampilan" title="Ringkas: hasil rekomendasi saja · Analis: tampilkan AHP &amp; rincian perhitungan">
+          <button data-set-role="user" type="button" class="role-toggle-btn px-2.5 py-1 rounded-md text-[11px] font-semibold transition cursor-pointer theme-text-sec">Ringkas</button>
+          <button data-set-role="admin" type="button" class="role-toggle-btn px-2.5 py-1 rounded-md text-[11px] font-bold transition cursor-pointer bg-[#C67D3B] text-white">Analis</button>
+        </div>
         <button id="btnThemeToggle" class="p-2 rounded-lg theme-subtle border theme-text hover:border-[#C67D3B] transition flex items-center justify-center" title="Ganti Tema Gelap / Terang" aria-label="Ganti Tema Gelap atau Terang">
           <i id="iconThemeSun" data-lucide="sun" class="w-4 h-4 text-[#E09349] hidden"></i>
           <i id="iconThemeMoon" data-lucide="moon" class="w-4 h-4 text-[#C67D3B]"></i>
@@ -588,37 +592,22 @@
         <button data-tab="steps" data-role-only="admin" class="nav-btn px-3 py-2 rounded-lg text-xs font-semibold theme-subtle flex items-center justify-center gap-1.5">
           <i data-lucide="calculator" class="w-3.5 h-3.5"></i> Detail Perhitungan
         </button>
-        <button data-tab="sensitivity" class="nav-btn col-span-2 px-3 py-2 rounded-lg text-xs font-semibold theme-subtle flex items-center justify-center gap-1.5">
+        <button id="mobNavSens" data-tab="sensitivity" class="nav-btn col-span-2 px-3 py-2 rounded-lg text-xs font-semibold theme-subtle flex items-center justify-center gap-1.5">
           <i data-lucide="activity" class="w-3.5 h-3.5"></i> Simulasi Bobot
         </button>
+      </div>
+      <div class="mt-2 pt-2 border-t theme-border flex items-center justify-between gap-2">
+        <span class="text-[11px] font-semibold theme-text-muted">Mode Tampilan</span>
+        <div class="inline-flex items-center rounded-lg p-0.5 theme-subtle border theme-border" role="group" aria-label="Mode Tampilan Mobile">
+          <button data-set-role="user" type="button" class="role-toggle-btn px-2.5 py-1 rounded-md text-[11px] font-semibold transition cursor-pointer theme-text-sec">Ringkas</button>
+          <button data-set-role="admin" type="button" class="role-toggle-btn px-2.5 py-1 rounded-md text-[11px] font-bold transition cursor-pointer bg-[#C67D3B] text-white">Analis</button>
+        </div>
       </div>
     </div>
   </header>
 
   <!-- Main Content -->
   <main class="relative z-10 flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-6">
-
-    <!-- Black Box (User) vs White Box (Admin/Pakar) Role Switcher -->
-    <div id="roleModeBar" class="print:hidden coffee-card px-4 py-3 flex flex-wrap items-center justify-between gap-3">
-      <div class="flex items-center gap-2.5 min-w-0">
-        <span id="roleModeDot" class="w-2.5 h-2.5 rounded-full bg-emerald-500 shrink-0"></span>
-        <div class="min-w-0">
-          <div class="flex flex-wrap items-center gap-2">
-            <span id="roleModeTitle" class="text-xs font-bold theme-text">Mode Admin / Pakar (White Box)</span>
-            <span id="roleModeTag" class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-[#C67D3B]/15 text-[#C67D3B] border border-[#C67D3B]/30">Transparansi Penuh</span>
-          </div>
-          <p id="roleModeDesc" class="text-[11px] theme-text-muted leading-snug mt-0.5">Menampilkan seluruh proses internal: Matriks Saaty AHP, uji konsistensi CR, edit data/kriteria, serta tahapan perhitungan TOPSIS.</p>
-        </div>
-      </div>
-      <div class="inline-flex rounded-xl p-1 theme-subtle border theme-border shrink-0" role="group" aria-label="Pilih Mode Tampilan">
-        <button id="btnRoleUser" type="button" class="px-3 py-1.5 rounded-lg text-xs font-semibold transition cursor-pointer theme-text-sec flex items-center gap-1.5">
-          <i data-lucide="user" class="w-3.5 h-3.5"></i> User <span class="hidden sm:inline opacity-80">(Black Box)</span>
-        </button>
-        <button id="btnRoleAdmin" type="button" class="px-3 py-1.5 rounded-lg text-xs font-bold transition cursor-pointer bg-[#C67D3B] text-white flex items-center gap-1.5">
-          <i data-lucide="shield-check" class="w-3.5 h-3.5"></i> Admin <span class="hidden sm:inline opacity-90">(White Box)</span>
-        </button>
-      </div>
-    </div>
 
     <!-- Validation Warning Banner -->
     <div id="validationBanner" class="hidden rounded-xl border border-rose-500/40 bg-rose-500/10 px-4 py-3 text-sm text-rose-500 flex items-start gap-2.5">
@@ -635,7 +624,7 @@
           <div class="max-w-xl space-y-3">
             <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-[11px] font-semibold bg-[#C67D3B]/25 text-[#FAD7A0] border border-[#C67D3B]/45">
               <span class="w-1.5 h-1.5 rounded-full bg-[#FAD7A0] animate-pulse"></span>
-              Multi-Criteria Decision Support · Metode TOPSIS
+              Multi-Criteria Decision Support · Hybrid AHP–TOPSIS
             </div>
             <h1 class="text-2xl sm:text-3xl font-extrabold text-white tracking-tight leading-tight">
               Temukan Titik Mangkal Terbaik untuk Gerobak Kopi Keliling
@@ -1028,7 +1017,7 @@
     <section id="tab-steps" class="hidden space-y-5 tab-animate">
       <div class="coffee-card p-4 sm:p-5 flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h2 class="text-base font-bold theme-text">White Box — Tahapan Perhitungan Matematis Hybrid AHP–TOPSIS</h2>
+          <h2 class="text-base font-bold theme-text">Rincian Tahapan Perhitungan Hybrid AHP–TOPSIS</h2>
           <p class="text-xs theme-text-muted">Seluruh proses internal dibuka transparan dari perbandingan berpasangan AHP, uji konsistensi CR, hingga 7 tahap TOPSIS.</p>
         </div>
         <div class="flex items-center gap-2">
@@ -2328,52 +2317,33 @@
       try { localStorage.setItem(ROLE_KEY, viewRole); } catch (e) {}
       const isAdmin = viewRole === 'admin';
 
-      // Show/hide White-Box-only nav buttons
+      // Show/hide analyst-only nav tabs
       document.querySelectorAll('[data-role-only="admin"]').forEach(el => {
         el.classList.toggle('hidden', !isAdmin);
       });
 
-      // Also adjust Hero action buttons cleanly in Black Box mode
+      // Keep mobile 2-col grid symmetric (2 tabs side-by-side in Ringkas, 5th tab full-width in Analis)
+      const mobSens = document.getElementById('mobNavSens');
+      if (mobSens) mobSens.classList.toggle('col-span-2', isAdmin);
+
+      // Keep Hero action buttons natural
       const btnInput = document.getElementById('btnGoToInput');
       const btnSteps = document.getElementById('btnGoToSteps');
       if (btnInput) btnInput.classList.toggle('hidden', !isAdmin);
       if (btnSteps) {
         btnSteps.innerHTML = isAdmin
-          ? '<i data-lucide="calculator" class="w-4 h-4"></i> Lihat Detail 7 Tahap'
-          : '<i data-lucide="shield-check" class="w-4 h-4"></i> Buka Mode White Box (Detail Hitungan)';
+          ? '<i data-lucide="calculator" class="w-4 h-4"></i> Detail Perhitungan'
+          : '<i data-lucide="calculator" class="w-4 h-4"></i> Lihat Rincian Perhitungan';
       }
 
-      // Update Role Switcher Bar UI
-      const btnU = document.getElementById('btnRoleUser');
-      const btnA = document.getElementById('btnRoleAdmin');
-      const dot = document.getElementById('roleModeDot');
-      const title = document.getElementById('roleModeTitle');
-      const tag = document.getElementById('roleModeTag');
-      const desc = document.getElementById('roleModeDesc');
+      // Sync all Ringkas | Analis toggle pills (desktop header + mobile drawer)
+      document.querySelectorAll('[data-set-role]').forEach(btn => {
+        const active = btn.dataset.setRole === viewRole;
+        btn.className = active
+          ? 'role-toggle-btn px-2.5 py-1 rounded-md text-[11px] font-bold transition cursor-pointer bg-[#C67D3B] text-white'
+          : 'role-toggle-btn px-2.5 py-1 rounded-md text-[11px] font-semibold transition cursor-pointer theme-text-sec';
+      });
 
-      if (btnU && btnA) {
-        btnU.className = !isAdmin
-          ? 'px-3 py-1.5 rounded-lg text-xs font-bold transition cursor-pointer bg-[#C67D3B] text-white flex items-center gap-1.5'
-          : 'px-3 py-1.5 rounded-lg text-xs font-semibold transition cursor-pointer theme-text-sec flex items-center gap-1.5';
-        btnA.className = isAdmin
-          ? 'px-3 py-1.5 rounded-lg text-xs font-bold transition cursor-pointer bg-[#C67D3B] text-white flex items-center gap-1.5'
-          : 'px-3 py-1.5 rounded-lg text-xs font-semibold transition cursor-pointer theme-text-sec flex items-center gap-1.5';
-      }
-      if (dot) dot.className = `w-2.5 h-2.5 rounded-full shrink-0 ${isAdmin ? 'bg-emerald-500' : 'bg-sky-500'}`;
-      if (title) title.textContent = isAdmin ? 'Mode Admin / Pakar (White Box)' : 'Mode User Biasa (Black Box)';
-      if (tag) {
-        tag.textContent = isAdmin ? 'Transparansi Penuh' : 'Ringkas · Hasil Saja';
-        tag.className = isAdmin
-          ? 'px-2 py-0.5 rounded-full text-[10px] font-bold bg-[#C67D3B]/15 text-[#C67D3B] border border-[#C67D3B]/30'
-          : 'px-2 py-0.5 rounded-full text-[10px] font-bold bg-sky-500/15 text-sky-500 border border-sky-500/30';
-      }
-      if (desc) {
-        desc.textContent = isAdmin
-          ? 'Menampilkan seluruh proses internal: Matriks Saaty AHP, uji konsistensi CR, edit data/kriteria, serta tahapan perhitungan TOPSIS.'
-          : 'Tampilan pengguna akhir (Black Box): hanya menampilkan hasil rekomendasi lokasi terbaik dan simulasi prioritas sederhana.';
-      }
-
-      // If switching to User (Black Box) while on an Admin-only tab, move to Dashboard
       if (!isAdmin && ['ahp', 'input', 'steps'].includes(activeTab)) {
         switchTab('dashboard');
       } else {
@@ -2383,12 +2353,13 @@
       }
       if (window.lucide) lucide.createIcons();
       if (!silent) {
-        showToast(isAdmin ? 'Mode Admin (White Box) aktif — semua tahapan perhitungan dibuka.' : 'Mode User (Black Box) aktif — menampilkan hasil rekomendasi saja.');
+        showToast(isAdmin ? 'Mode Analis aktif — seluruh tahapan AHP & TOPSIS ditampilkan.' : 'Mode Ringkas aktif — menampilkan rekomendasi & simulasi.');
       }
     }
 
-    document.getElementById('btnRoleUser')?.addEventListener('click', () => applyRoleMode('user', false));
-    document.getElementById('btnRoleAdmin')?.addEventListener('click', () => applyRoleMode('admin', false));
+    document.querySelectorAll('[data-set-role]').forEach(btn => {
+      btn.addEventListener('click', () => applyRoleMode(btn.dataset.setRole, false));
+    });
 
     document.getElementById('btnModeAhp')?.addEventListener('click', () => {
       state.weightMode = 'ahp';
@@ -3142,7 +3113,7 @@ if ('serviceWorker' in navigator) {
   <!-- Floating PWA Install Notification Banner -->
   <div id="pwaInstallBanner" class="hidden print:hidden fixed bottom-4 left-1/2 -translate-x-1/2 z-[90] w-[calc(100%-1.5rem)] max-w-md rounded-2xl p-3.5 transition-all duration-300 opacity-0 translate-y-4" style="background: var(--bg-surface); border: 1px solid var(--border-color); box-shadow: 0 18px 42px rgba(0,0,0,0.28);" role="dialog" aria-live="polite" aria-label="Instal Aplikasi">
     <div class="flex items-center gap-3">
-      <img src="./icon-192.png?v=26" alt="Pasang KopiRute di Perangkat" class="w-11 h-11 rounded-xl shrink-0 object-cover border" style="border-color: var(--border-color);" />
+      <img src="./icon-192.png?v=27" alt="Pasang KopiRute di Perangkat" class="w-11 h-11 rounded-xl shrink-0 object-cover border" style="border-color: var(--border-color);" />
       <div class="min-w-0 flex-1">
         <div class="text-sm font-bold leading-tight truncate" style="color: var(--text-primary);">Pasang KopiRute di Perangkat</div>
         <div id="pwaInstallSub" class="text-xs leading-snug mt-0.5" style="color: var(--text-muted);">Akses cepat dari layar utama & bisa dipakai offline.</div>
