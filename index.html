@@ -476,9 +476,9 @@
       .coffee-card { box-shadow: none !important; break-inside: avoid; }
     }
   </style>
-  <link rel="manifest" href="./manifest.json?v=25" />
+  <link rel="manifest" href="./manifest.json?v=26" />
   <meta name="theme-color" content="#120D0A" />
-  <link rel="apple-touch-icon" href="./icon-192.png?v=25" />
+  <link rel="apple-touch-icon" href="./icon-192.png?v=26" />
 </head>
 <body class="min-h-screen flex flex-col">
   <!-- Splash Screen Intro -->
@@ -539,13 +539,13 @@
         <button data-tab="dashboard" class="nav-btn active whitespace-nowrap px-3 lg:px-3.5 text-xs font-semibold flex items-center gap-1.5">
           <i data-lucide="layout-dashboard" class="w-3.5 h-3.5"></i> Dashboard
         </button>
-        <button data-tab="ahp" class="nav-btn whitespace-nowrap px-3 lg:px-3.5 text-xs font-semibold flex items-center gap-1.5">
+        <button data-tab="ahp" data-role-only="admin" class="nav-btn whitespace-nowrap px-3 lg:px-3.5 text-xs font-semibold flex items-center gap-1.5">
           <i data-lucide="scale" class="w-3.5 h-3.5"></i> Pembobotan AHP
         </button>
-        <button data-tab="input" class="nav-btn whitespace-nowrap px-3 lg:px-3.5 text-xs font-semibold flex items-center gap-1.5">
+        <button data-tab="input" data-role-only="admin" class="nav-btn whitespace-nowrap px-3 lg:px-3.5 text-xs font-semibold flex items-center gap-1.5">
           <i data-lucide="sliders-horizontal" class="w-3.5 h-3.5"></i> Data &amp; Kriteria
         </button>
-        <button data-tab="steps" class="nav-btn whitespace-nowrap px-3 lg:px-3.5 text-xs font-semibold flex items-center gap-1.5">
+        <button data-tab="steps" data-role-only="admin" class="nav-btn whitespace-nowrap px-3 lg:px-3.5 text-xs font-semibold flex items-center gap-1.5">
           <i data-lucide="calculator" class="w-3.5 h-3.5"></i> Detail Perhitungan
         </button>
         <button data-tab="sensitivity" class="nav-btn whitespace-nowrap px-3 lg:px-3.5 text-xs font-semibold flex items-center gap-1.5">
@@ -579,13 +579,13 @@
         <button data-tab="dashboard" class="nav-btn active px-3 py-2 rounded-lg text-xs font-semibold theme-subtle flex items-center justify-center gap-1.5">
           <i data-lucide="layout-dashboard" class="w-3.5 h-3.5"></i> Dashboard
         </button>
-        <button data-tab="ahp" class="nav-btn px-3 py-2 rounded-lg text-xs font-semibold theme-subtle flex items-center justify-center gap-1.5">
+        <button data-tab="ahp" data-role-only="admin" class="nav-btn px-3 py-2 rounded-lg text-xs font-semibold theme-subtle flex items-center justify-center gap-1.5">
           <i data-lucide="scale" class="w-3.5 h-3.5"></i> Pembobotan AHP
         </button>
-        <button data-tab="input" class="nav-btn px-3 py-2 rounded-lg text-xs font-semibold theme-subtle flex items-center justify-center gap-1.5">
+        <button data-tab="input" data-role-only="admin" class="nav-btn px-3 py-2 rounded-lg text-xs font-semibold theme-subtle flex items-center justify-center gap-1.5">
           <i data-lucide="sliders-horizontal" class="w-3.5 h-3.5"></i> Data &amp; Kriteria
         </button>
-        <button data-tab="steps" class="nav-btn px-3 py-2 rounded-lg text-xs font-semibold theme-subtle flex items-center justify-center gap-1.5">
+        <button data-tab="steps" data-role-only="admin" class="nav-btn px-3 py-2 rounded-lg text-xs font-semibold theme-subtle flex items-center justify-center gap-1.5">
           <i data-lucide="calculator" class="w-3.5 h-3.5"></i> Detail Perhitungan
         </button>
         <button data-tab="sensitivity" class="nav-btn col-span-2 px-3 py-2 rounded-lg text-xs font-semibold theme-subtle flex items-center justify-center gap-1.5">
@@ -597,6 +597,28 @@
 
   <!-- Main Content -->
   <main class="relative z-10 flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-6">
+
+    <!-- Black Box (User) vs White Box (Admin/Pakar) Role Switcher -->
+    <div id="roleModeBar" class="print:hidden coffee-card px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-2.5 min-w-0">
+        <span id="roleModeDot" class="w-2.5 h-2.5 rounded-full bg-emerald-500 shrink-0"></span>
+        <div class="min-w-0">
+          <div class="flex flex-wrap items-center gap-2">
+            <span id="roleModeTitle" class="text-xs font-bold theme-text">Mode Admin / Pakar (White Box)</span>
+            <span id="roleModeTag" class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-[#C67D3B]/15 text-[#C67D3B] border border-[#C67D3B]/30">Transparansi Penuh</span>
+          </div>
+          <p id="roleModeDesc" class="text-[11px] theme-text-muted leading-snug mt-0.5">Menampilkan seluruh proses internal: Matriks Saaty AHP, uji konsistensi CR, edit data/kriteria, serta tahapan perhitungan TOPSIS.</p>
+        </div>
+      </div>
+      <div class="inline-flex rounded-xl p-1 theme-subtle border theme-border shrink-0" role="group" aria-label="Pilih Mode Tampilan">
+        <button id="btnRoleUser" type="button" class="px-3 py-1.5 rounded-lg text-xs font-semibold transition cursor-pointer theme-text-sec flex items-center gap-1.5">
+          <i data-lucide="user" class="w-3.5 h-3.5"></i> User <span class="hidden sm:inline opacity-80">(Black Box)</span>
+        </button>
+        <button id="btnRoleAdmin" type="button" class="px-3 py-1.5 rounded-lg text-xs font-bold transition cursor-pointer bg-[#C67D3B] text-white flex items-center gap-1.5">
+          <i data-lucide="shield-check" class="w-3.5 h-3.5"></i> Admin <span class="hidden sm:inline opacity-90">(White Box)</span>
+        </button>
+      </div>
+    </div>
 
     <!-- Validation Warning Banner -->
     <div id="validationBanner" class="hidden rounded-xl border border-rose-500/40 bg-rose-500/10 px-4 py-3 text-sm text-rose-500 flex items-start gap-2.5">
@@ -1006,8 +1028,8 @@
     <section id="tab-steps" class="hidden space-y-5 tab-animate">
       <div class="coffee-card p-4 sm:p-5 flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h2 class="text-base font-bold theme-text">Transparansi Perhitungan Matematis TOPSIS (7 Tahap)</h2>
-          <p class="text-xs theme-text-muted">Setiap matriks antara ditampilkan lengkap dari normalisasi vektor hingga koefisien kedekatan relatif (Vᵢ).</p>
+          <h2 class="text-base font-bold theme-text">White Box — Tahapan Perhitungan Matematis Hybrid AHP–TOPSIS</h2>
+          <p class="text-xs theme-text-muted">Seluruh proses internal dibuka transparan dari perbandingan berpasangan AHP, uji konsistensi CR, hingga 7 tahap TOPSIS.</p>
         </div>
         <div class="flex items-center gap-2">
           <label for="precisionSelect" class="text-xs font-semibold theme-text-sec">Presisi:</label>
@@ -1265,6 +1287,10 @@
     const THEME_KEY = 'kopirute_theme_v1';
     let state = loadState();
     let isDark = loadTheme();
+    const ROLE_KEY = 'kopirute_view_role_v1';
+    let viewRole = (function() {
+      try { const r = localStorage.getItem(ROLE_KEY); return (r === 'user' || r === 'admin') ? r : 'admin'; } catch (e) { return 'admin'; }
+    })();
     let activeTab = 'dashboard';
     let precision = 6;
     let sensitivityWeights = {};
@@ -1948,6 +1974,70 @@
     function renderSteps(res) {
       const container = document.getElementById('stepsContainer');
       const critCols = state.criteria.map(c => `<th class="py-2 px-3 text-right">${c.id}</th>`).join('');
+      const isAhp = state.weightMode === 'ahp';
+      const ahp = computeAHP(state.criteria, state.ahpPairs);
+
+      const step0Html = isAhp ? `
+        <div class="coffee-card p-5 space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="flex items-center gap-2.5">
+              <span class="step-badge text-white text-xs font-bold px-2.5 py-1 rounded-lg">TAHAP 0 (AHP)</span>
+              <h3 class="text-sm font-bold theme-text">Pembobotan Kriteria — Pairwise Comparison, Geometric Mean &amp; Uji Konsistensi</h3>
+            </div>
+            <span class="text-[11px] font-bold px-2.5 py-1 rounded-lg border ${ahp.consistent ? 'bg-emerald-500/15 text-emerald-500 border-emerald-500/30' : 'bg-rose-500/15 text-rose-500 border-rose-500/30'}">CR = ${(ahp.CR * 100).toFixed(2)}% (${ahp.consistent ? 'KONSISTEN ≤ 10%' : 'REVISI > 10%'})</span>
+          </div>
+          <p class="text-xs theme-text-muted">Bobot kriteria tidak ditebak langsung, melainkan diturunkan dari matriks perbandingan berpasangan Skala Saaty (1–9) menggunakan <em>Geometric Mean</em> dan diuji konsistensinya.</p>
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+            <div class="table-scroll">
+              <table class="w-full text-xs tabular-nums">
+                <thead>
+                  <tr class="border-b theme-border theme-text-muted uppercase text-[11px]">
+                    <th class="py-2 px-2 text-left">Matriks A</th>
+                    ${state.criteria.map(c => `<th class="py-2 px-2 text-right">${c.id}</th>`).join('')}
+                  </tr>
+                </thead>
+                <tbody class="divide-y theme-divide">
+                  ${state.criteria.map((c, i) => `
+                    <tr class="theme-row">
+                      <td class="py-1.5 px-2 font-bold theme-text">${c.id}</td>
+                      ${ahp.matrix[i].map((v, j) => `<td class="py-1.5 px-2 text-right ${i === j ? 'font-bold theme-text' : 'theme-text-sec'}">${fmtSaatyCell(v)}</td>`).join('')}
+                    </tr>
+                  `).join('')}
+                </tbody>
+              </table>
+            </div>
+            <div class="table-scroll">
+              <table class="w-full text-xs tabular-nums">
+                <thead>
+                  <tr class="border-b theme-border theme-text-muted uppercase text-[11px]">
+                    <th class="py-2 px-2 text-left">Kriteria</th>
+                    <th class="py-2 px-2 text-right">GMᵢ</th>
+                    <th class="py-2 px-2 text-right">Bobot (wᵢ)</th>
+                    <th class="py-2 px-2 text-right">Sᵢ = Aw</th>
+                    <th class="py-2 px-2 text-right">λᵢ = Sᵢ/wᵢ</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y theme-divide">
+                  ${state.criteria.map((c, i) => `
+                    <tr class="theme-row">
+                      <td class="py-1.5 px-2 font-bold theme-text">${c.id}</td>
+                      <td class="py-1.5 px-2 text-right theme-text-sec">${fmtNum(ahp.gm[i], precision)}</td>
+                      <td class="py-1.5 px-2 text-right font-bold text-[#E09349]">${fmtNum(ahp.weights[i], precision)}</td>
+                      <td class="py-1.5 px-2 text-right theme-text-sec">${fmtNum(ahp.S[i], precision)}</td>
+                      <td class="py-1.5 px-2 text-right theme-text-sec">${fmtNum(ahp.lambda[i], precision)}</td>
+                    </tr>
+                  `).join('')}
+                </tbody>
+              </table>
+            </div>
+          </div>
+          <div class="p-3.5 rounded-xl theme-subtle border theme-border text-xs theme-text-sec space-y-1 tabular-nums">
+            <div><strong class="theme-text">1) Nilai Eigen Maksimum:</strong> λ<sub>max</sub> = (1/${ahp.n}) × Σλᵢ = <strong class="theme-text">${fmtNum(ahp.lambdaMax, precision)}</strong></div>
+            <div><strong class="theme-text">2) Consistency Index:</strong> CI = (λ<sub>max</sub> − n) / (n − 1) = (${fmtNum(ahp.lambdaMax, 4)} − ${ahp.n}) / ${Math.max(1, ahp.n - 1)} = <strong class="theme-text">${fmtNum(ahp.CI, precision)}</strong></div>
+            <div><strong class="theme-text">3) Consistency Ratio:</strong> CR = CI / RI = ${fmtNum(ahp.CI, 6)} / ${ahp.RI.toFixed(2)} = <strong class="${ahp.consistent ? 'text-emerald-500' : 'text-rose-500'}">${fmtNum(ahp.CR, 6)} (${(ahp.CR * 100).toFixed(2)}%)</strong> → ${ahp.consistent ? 'Diterima (≤ 10%)' : 'Perlu Revisi (> 10%)'}</div>
+          </div>
+        </div>
+      ` : '';
 
       const step1Html = `
         <div class="coffee-card p-5 space-y-3">
@@ -1969,8 +2059,8 @@
               </thead>
               <tbody class="divide-y theme-divide">
                 <tr class="theme-tint font-semibold theme-text-sec">
-                  <td class="py-2 px-3">Bobot Awal (Wⱼ) · Total = ${res.sumW}</td>
-                  ${res.rawWeights.map(w => `<td class="py-2 px-3 text-right">${w}</td>`).join('')}
+                  <td class="py-2 px-3">${isAhp ? 'Sumber Bobot: AHP (Geometric Mean)' : `Bobot Awal (Wⱼ) · Total = ${res.sumW}`}</td>
+                  ${res.rawWeights.map(w => `<td class="py-2 px-3 text-right">${isAhp ? fmtNum(w, precision) : w}</td>`).join('')}
                 </tr>
                 <tr class="bg-amber-500/10 font-bold text-[#E09349]">
                   <td class="py-2 px-3">Bobot Relatif (wⱼ) · Total = 1.00</td>
@@ -2105,7 +2195,7 @@
         </div>
       `;
 
-      container.innerHTML = step1Html + step2Html + step34Html + step567Html;
+      container.innerHTML = step0Html + step1Html + step2Html + step34Html + step567Html;
     }
 
     function renderSensitivity(baseRes) {
@@ -2229,7 +2319,77 @@
     });
 
     document.getElementById('btnGoToInput').addEventListener('click', () => switchTab('input'));
-    document.getElementById('btnGoToSteps').addEventListener('click', () => switchTab('steps'));
+    document.getElementById('btnGoToSteps').addEventListener('click', () => {
+      if (viewRole !== 'admin') applyRoleMode('admin', true);
+      switchTab('steps');
+    });
+    function applyRoleMode(role, silent = false) {
+      viewRole = (role === 'user') ? 'user' : 'admin';
+      try { localStorage.setItem(ROLE_KEY, viewRole); } catch (e) {}
+      const isAdmin = viewRole === 'admin';
+
+      // Show/hide White-Box-only nav buttons
+      document.querySelectorAll('[data-role-only="admin"]').forEach(el => {
+        el.classList.toggle('hidden', !isAdmin);
+      });
+
+      // Also adjust Hero action buttons cleanly in Black Box mode
+      const btnInput = document.getElementById('btnGoToInput');
+      const btnSteps = document.getElementById('btnGoToSteps');
+      if (btnInput) btnInput.classList.toggle('hidden', !isAdmin);
+      if (btnSteps) {
+        btnSteps.innerHTML = isAdmin
+          ? '<i data-lucide="calculator" class="w-4 h-4"></i> Lihat Detail 7 Tahap'
+          : '<i data-lucide="shield-check" class="w-4 h-4"></i> Buka Mode White Box (Detail Hitungan)';
+      }
+
+      // Update Role Switcher Bar UI
+      const btnU = document.getElementById('btnRoleUser');
+      const btnA = document.getElementById('btnRoleAdmin');
+      const dot = document.getElementById('roleModeDot');
+      const title = document.getElementById('roleModeTitle');
+      const tag = document.getElementById('roleModeTag');
+      const desc = document.getElementById('roleModeDesc');
+
+      if (btnU && btnA) {
+        btnU.className = !isAdmin
+          ? 'px-3 py-1.5 rounded-lg text-xs font-bold transition cursor-pointer bg-[#C67D3B] text-white flex items-center gap-1.5'
+          : 'px-3 py-1.5 rounded-lg text-xs font-semibold transition cursor-pointer theme-text-sec flex items-center gap-1.5';
+        btnA.className = isAdmin
+          ? 'px-3 py-1.5 rounded-lg text-xs font-bold transition cursor-pointer bg-[#C67D3B] text-white flex items-center gap-1.5'
+          : 'px-3 py-1.5 rounded-lg text-xs font-semibold transition cursor-pointer theme-text-sec flex items-center gap-1.5';
+      }
+      if (dot) dot.className = `w-2.5 h-2.5 rounded-full shrink-0 ${isAdmin ? 'bg-emerald-500' : 'bg-sky-500'}`;
+      if (title) title.textContent = isAdmin ? 'Mode Admin / Pakar (White Box)' : 'Mode User Biasa (Black Box)';
+      if (tag) {
+        tag.textContent = isAdmin ? 'Transparansi Penuh' : 'Ringkas · Hasil Saja';
+        tag.className = isAdmin
+          ? 'px-2 py-0.5 rounded-full text-[10px] font-bold bg-[#C67D3B]/15 text-[#C67D3B] border border-[#C67D3B]/30'
+          : 'px-2 py-0.5 rounded-full text-[10px] font-bold bg-sky-500/15 text-sky-500 border border-sky-500/30';
+      }
+      if (desc) {
+        desc.textContent = isAdmin
+          ? 'Menampilkan seluruh proses internal: Matriks Saaty AHP, uji konsistensi CR, edit data/kriteria, serta tahapan perhitungan TOPSIS.'
+          : 'Tampilan pengguna akhir (Black Box): hanya menampilkan hasil rekomendasi lokasi terbaik dan simulasi prioritas sederhana.';
+      }
+
+      // If switching to User (Black Box) while on an Admin-only tab, move to Dashboard
+      if (!isAdmin && ['ahp', 'input', 'steps'].includes(activeTab)) {
+        switchTab('dashboard');
+      } else {
+        setTimeout(() => {
+          if (typeof updateSlidingPill === 'function') updateSlidingPill();
+        }, 40);
+      }
+      if (window.lucide) lucide.createIcons();
+      if (!silent) {
+        showToast(isAdmin ? 'Mode Admin (White Box) aktif — semua tahapan perhitungan dibuka.' : 'Mode User (Black Box) aktif — menampilkan hasil rekomendasi saja.');
+      }
+    }
+
+    document.getElementById('btnRoleUser')?.addEventListener('click', () => applyRoleMode('user', false));
+    document.getElementById('btnRoleAdmin')?.addEventListener('click', () => applyRoleMode('admin', false));
+
     document.getElementById('btnModeAhp')?.addEventListener('click', () => {
       state.weightMode = 'ahp';
       saveState();
@@ -2953,6 +3113,7 @@
     // Initial boot (safe for mobile & deferred icons)
     try {
       applyTheme(isDark, false);
+      applyRoleMode(viewRole, true);
       renderAll(true);
       flashProgressBar();
     } catch (e) {}
@@ -2981,7 +3142,7 @@ if ('serviceWorker' in navigator) {
   <!-- Floating PWA Install Notification Banner -->
   <div id="pwaInstallBanner" class="hidden print:hidden fixed bottom-4 left-1/2 -translate-x-1/2 z-[90] w-[calc(100%-1.5rem)] max-w-md rounded-2xl p-3.5 transition-all duration-300 opacity-0 translate-y-4" style="background: var(--bg-surface); border: 1px solid var(--border-color); box-shadow: 0 18px 42px rgba(0,0,0,0.28);" role="dialog" aria-live="polite" aria-label="Instal Aplikasi">
     <div class="flex items-center gap-3">
-      <img src="./icon-192.png?v=25" alt="Pasang KopiRute di Perangkat" class="w-11 h-11 rounded-xl shrink-0 object-cover border" style="border-color: var(--border-color);" />
+      <img src="./icon-192.png?v=26" alt="Pasang KopiRute di Perangkat" class="w-11 h-11 rounded-xl shrink-0 object-cover border" style="border-color: var(--border-color);" />
       <div class="min-w-0 flex-1">
         <div class="text-sm font-bold leading-tight truncate" style="color: var(--text-primary);">Pasang KopiRute di Perangkat</div>
         <div id="pwaInstallSub" class="text-xs leading-snug mt-0.5" style="color: var(--text-muted);">Akses cepat dari layar utama & bisa dipakai offline.</div>
