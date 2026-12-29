@@ -476,9 +476,9 @@
       .coffee-card { box-shadow: none !important; break-inside: avoid; }
     }
   </style>
-  <link rel="manifest" href="./manifest.json?v=27" />
+  <link rel="manifest" href="./manifest.json?v=28" />
   <meta name="theme-color" content="#120D0A" />
-  <link rel="apple-touch-icon" href="./icon-192.png?v=27" />
+  <link rel="apple-touch-icon" href="./icon-192.png?v=28" />
 </head>
 <body class="min-h-screen flex flex-col">
   <!-- Splash Screen Intro -->
@@ -509,47 +509,42 @@
 
   <!-- Sticky Header -->
   <header class="sticky top-0 z-30 theme-header backdrop-blur-md border-b">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-3">
-      <button id="btnBrandHome" type="button" class="group flex items-center gap-3 min-w-0 text-left focus:outline-none cursor-pointer" title="Kembali ke Beranda & Segarkan">
-        <div class="brand-logo-badge relative w-11 h-11 rounded-2xl flex items-center justify-center shrink-0 group-hover:scale-105 group-active:scale-95 transition-all duration-200">
-          <svg viewBox="0 0 48 48" class="w-8 h-8 overflow-visible" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Logo KopiRute">
-            <!-- Smooth Java-inspired flowing steam wisps -->
+    <div class="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
+      <button id="btnBrandHome" type="button" class="group flex items-center gap-2.5 shrink-0 text-left focus:outline-none cursor-pointer" title="Kembali ke Beranda &amp; Segarkan">
+        <div class="brand-logo-badge relative w-10 h-10 rounded-2xl flex items-center justify-center shrink-0 group-hover:scale-105 group-active:scale-95 transition-all duration-200">
+          <svg viewBox="0 0 48 48" class="w-7 h-7 overflow-visible" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Logo KopiRute">
             <g class="transition-transform duration-300 group-hover:-translate-y-0.5">
               <path d="M21.5 18.5C18.5 15.2 25.5 12.2 22 8" class="brand-logo-steam" stroke-width="2.6" stroke-linecap="round"/>
               <path d="M27.5 17.5C25 14.8 30.8 12.4 28 9" class="brand-logo-steam" stroke-width="2.2" stroke-linecap="round" opacity="0.82"/>
             </g>
-            <!-- Sleek minimalist coffee cup body -->
             <path d="M12.5 22.5H31.5V28.5C31.5 33.47 27.47 37.5 22.5 37.5H21.5C16.53 37.5 12.5 33.47 12.5 28.5V22.5Z" class="brand-logo-cup" stroke-width="2.9" stroke-linejoin="round"/>
-            <!-- Smooth rounded cup handle -->
             <path d="M31.5 24.5H34.2C36.6 24.5 38.2 26.2 38.2 28.4C38.2 30.6 36.6 32.3 34.2 32.3H31.3" class="brand-logo-cup" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
-            <!-- Smooth Java-style sweeping saucer / route curve -->
             <path d="M9.5 41.2C15.5 43.2 29.5 43.2 36.5 40.6" class="brand-logo-saucer" stroke-width="2.8" stroke-linecap="round"/>
           </svg>
         </div>
-        <div class="flex items-center gap-2 min-w-0">
-          <span class="font-display font-extrabold text-lg sm:text-[19px] tracking-tight theme-text group-hover:text-[#E09349] transition-colors truncate">KopiRute</span>
-          <span class="hidden sm:inline-block text-[10px] font-bold uppercase tracking-widest px-2 py-0.5 rounded-md border border-[#E09349]/35 bg-[#E09349]/10 text-[#E09349]">TOPSIS</span>
+        <div class="flex items-center gap-2 shrink-0 whitespace-nowrap">
+          <span class="font-display font-extrabold text-lg sm:text-[19px] tracking-tight theme-text group-hover:text-[#E09349] transition-colors">KopiRute</span>
+          <span class="hidden xl:inline-block text-[10px] font-bold uppercase tracking-widest px-2 py-0.5 rounded-md border border-[#E09349]/35 bg-[#E09349]/10 text-[#E09349]">AHP–TOPSIS</span>
         </div>
       </button>
 
-
       <!-- Desktop Minimalist Underline Nav -->
-      <nav id="desktopNav" class="hidden md:flex items-center gap-1 lg:gap-2" aria-label="Navigasi Utama">
+      <nav id="desktopNav" class="hidden lg:flex items-center gap-1 xl:gap-1.5 min-w-0 shrink-0" aria-label="Navigasi Utama">
         <div id="navSlidingPill"></div>
-        <button data-tab="dashboard" class="nav-btn active whitespace-nowrap px-3 lg:px-3.5 text-xs font-semibold flex items-center gap-1.5">
-          <i data-lucide="layout-dashboard" class="w-3.5 h-3.5"></i> Dashboard
+        <button data-tab="dashboard" class="nav-btn active whitespace-nowrap px-2.5 xl:px-3.5 text-xs font-semibold flex items-center gap-1.5">
+          <i data-lucide="layout-dashboard" class="w-3.5 h-3.5 shrink-0"></i> Dashboard
         </button>
-        <button data-tab="ahp" data-role-only="admin" class="nav-btn whitespace-nowrap px-3 lg:px-3.5 text-xs font-semibold flex items-center gap-1.5">
-          <i data-lucide="scale" class="w-3.5 h-3.5"></i> Pembobotan AHP
+        <button data-tab="ahp" data-role-only="admin" class="nav-btn whitespace-nowrap px-2.5 xl:px-3.5 text-xs font-semibold flex items-center gap-1.5">
+          <i data-lucide="scale" class="w-3.5 h-3.5 shrink-0"></i> AHP
         </button>
-        <button data-tab="input" data-role-only="admin" class="nav-btn whitespace-nowrap px-3 lg:px-3.5 text-xs font-semibold flex items-center gap-1.5">
-          <i data-lucide="sliders-horizontal" class="w-3.5 h-3.5"></i> Data &amp; Kriteria
+        <button data-tab="input" data-role-only="admin" class="nav-btn whitespace-nowrap px-2.5 xl:px-3.5 text-xs font-semibold flex items-center gap-1.5">
+          <i data-lucide="sliders-horizontal" class="w-3.5 h-3.5 shrink-0"></i> Data &amp; Kriteria
         </button>
-        <button data-tab="steps" data-role-only="admin" class="nav-btn whitespace-nowrap px-3 lg:px-3.5 text-xs font-semibold flex items-center gap-1.5">
-          <i data-lucide="calculator" class="w-3.5 h-3.5"></i> Detail Perhitungan
+        <button data-tab="steps" data-role-only="admin" class="nav-btn whitespace-nowrap px-2.5 xl:px-3.5 text-xs font-semibold flex items-center gap-1.5">
+          <i data-lucide="calculator" class="w-3.5 h-3.5 shrink-0"></i> Perhitungan
         </button>
-        <button data-tab="sensitivity" class="nav-btn whitespace-nowrap px-3 lg:px-3.5 text-xs font-semibold flex items-center gap-1.5">
-          <i data-lucide="activity" class="w-3.5 h-3.5"></i> Simulasi Bobot
+        <button data-tab="sensitivity" class="nav-btn whitespace-nowrap px-2.5 xl:px-3.5 text-xs font-semibold flex items-center gap-1.5">
+          <i data-lucide="activity" class="w-3.5 h-3.5 shrink-0"></i> Simulasi
         </button>
       </nav>
 
@@ -559,26 +554,26 @@
           <button data-set-role="user" type="button" class="role-toggle-btn px-2.5 py-1 rounded-md text-[11px] font-semibold transition cursor-pointer theme-text-sec">Ringkas</button>
           <button data-set-role="admin" type="button" class="role-toggle-btn px-2.5 py-1 rounded-md text-[11px] font-bold transition cursor-pointer bg-[#C67D3B] text-white">Analis</button>
         </div>
-        <button id="btnThemeToggle" class="p-2 rounded-lg theme-subtle border theme-text hover:border-[#C67D3B] transition flex items-center justify-center" title="Ganti Tema Gelap / Terang" aria-label="Ganti Tema Gelap atau Terang">
+        <button id="btnThemeToggle" class="p-2 rounded-lg theme-subtle border theme-text hover:border-[#C67D3B] transition flex items-center justify-center shrink-0" title="Ganti Tema Gelap / Terang" aria-label="Ganti Tema Gelap atau Terang">
           <i id="iconThemeSun" data-lucide="sun" class="w-4 h-4 text-[#E09349] hidden"></i>
           <i id="iconThemeMoon" data-lucide="moon" class="w-4 h-4 text-[#C67D3B]"></i>
         </button>
-        <button id="btnOpenGuide" class="px-3 py-1.5 rounded-lg text-xs font-semibold theme-subtle border theme-text hover:border-[#C67D3B] transition flex items-center gap-1.5" title="Panduan Cara Kerja & Tentang Aplikasi">
+        <button id="btnOpenGuide" class="p-2 xl:px-3 xl:py-1.5 rounded-lg text-xs font-semibold theme-subtle border theme-text hover:border-[#C67D3B] transition flex items-center gap-1.5 shrink-0" title="Panduan Cara Kerja &amp; Referensi Ilmiah">
           <i data-lucide="book-open" class="w-3.5 h-3.5 text-[#C67D3B]"></i>
-          <span class="hidden lg:inline">Cara Kerja</span>
+          <span class="hidden 2xl:inline whitespace-nowrap">Cara Kerja</span>
         </button>
-        <button id="btnExportCsv" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-[#C67D3B] hover:bg-[#B26B2C] text-white transition flex items-center gap-1.5 shadow-sm" title="Unduh laporan lengkap TOPSIS ke Excel (.xlsx) bertema KopiRute">
+        <button id="btnExportCsv" class="p-2 xl:px-3 xl:py-1.5 rounded-lg text-xs font-semibold bg-[#C67D3B] hover:bg-[#B26B2C] text-white transition flex items-center gap-1.5 shadow-sm shrink-0" title="Unduh laporan lengkap AHP–TOPSIS ke Excel (.xlsx)">
           <i data-lucide="file-spreadsheet" class="w-3.5 h-3.5"></i>
-          <span class="hidden sm:inline">Export Excel</span>
+          <span class="hidden xl:inline whitespace-nowrap">Export Excel</span>
         </button>
-        <button id="btnMobileMenu" class="md:hidden p-2 rounded-lg theme-subtle border theme-text" aria-label="Buka Menu">
+        <button id="btnMobileMenu" class="lg:hidden p-2 rounded-lg theme-subtle border theme-text shrink-0" aria-label="Buka Menu">
           <i data-lucide="menu" class="w-5 h-5"></i>
         </button>
       </div>
     </div>
 
     <!-- Mobile Nav Drawer -->
-    <div id="mobileNav" class="hidden md:hidden border-t theme-border px-4 py-2.5 theme-header">
+    <div id="mobileNav" class="hidden lg:hidden border-t theme-border px-4 py-2.5 theme-header">
       <div class="grid grid-cols-2 gap-1.5">
         <button data-tab="dashboard" class="nav-btn active px-3 py-2 rounded-lg text-xs font-semibold theme-subtle flex items-center justify-center gap-1.5">
           <i data-lucide="layout-dashboard" class="w-3.5 h-3.5"></i> Dashboard
@@ -1221,7 +1216,7 @@
         </ol>
         <div class="p-3.5 rounded-xl theme-subtle border space-y-2">
           <div class="font-bold theme-text text-xs flex items-center gap-1.5">
-            <i data-lucide="book-marked" class="w-3.5 h-3.5 text-[#C67D3B]"></i> Referensi Ilmiah Metode TOPSIS
+            <i data-lucide="book-marked" class="w-3.5 h-3.5 text-[#C67D3B]"></i> Referensi Ilmiah Hybrid AHP–TOPSIS
           </div>
           <ul class="space-y-1.5 text-[11px] theme-text-sec leading-relaxed list-disc pl-4">
             <li><strong>Saaty, T. L. (1980).</strong> <em>The Analytic Hierarchy Process: Planning, Priority Setting, Resource Allocation</em>. McGraw-Hill. <a href="https://doi.org/10.1016/0022-2496(77)90033-5" target="_blank" rel="noopener" class="text-[#C67D3B] hover:underline">DOI (1977)</a></li>
@@ -3113,7 +3108,7 @@ if ('serviceWorker' in navigator) {
   <!-- Floating PWA Install Notification Banner -->
   <div id="pwaInstallBanner" class="hidden print:hidden fixed bottom-4 left-1/2 -translate-x-1/2 z-[90] w-[calc(100%-1.5rem)] max-w-md rounded-2xl p-3.5 transition-all duration-300 opacity-0 translate-y-4" style="background: var(--bg-surface); border: 1px solid var(--border-color); box-shadow: 0 18px 42px rgba(0,0,0,0.28);" role="dialog" aria-live="polite" aria-label="Instal Aplikasi">
     <div class="flex items-center gap-3">
-      <img src="./icon-192.png?v=27" alt="Pasang KopiRute di Perangkat" class="w-11 h-11 rounded-xl shrink-0 object-cover border" style="border-color: var(--border-color);" />
+      <img src="./icon-192.png?v=28" alt="Pasang KopiRute di Perangkat" class="w-11 h-11 rounded-xl shrink-0 object-cover border" style="border-color: var(--border-color);" />
       <div class="min-w-0 flex-1">
         <div class="text-sm font-bold leading-tight truncate" style="color: var(--text-primary);">Pasang KopiRute di Perangkat</div>
         <div id="pwaInstallSub" class="text-xs leading-snug mt-0.5" style="color: var(--text-muted);">Akses cepat dari layar utama & bisa dipakai offline.</div>
